@@ -31,7 +31,7 @@ otool -tv registers.o
 
 # raw 기계어 (텍스트 섹션 오프셋 먼저 확인)
 otool -l registers.o | grep -A 10 "sectname __text" | grep offset
-xxd -s <오프셋> -l 48 registers.o
+xxd -s <오프셋> -l 48 registers.o   # 예: xxd -s 312 -l 48 registers.o
 ```
 
 예상 출력 (otool -tv):
@@ -55,6 +55,8 @@ _main:
 **little-endian 주의:** `add x0, x0, x1` = `0x8B010000` → 메모리에는 `00 00 01 8B` 순서로 저장.
 
 ### 2단계: concepts.md 정독
+
+X/W 레지스터 구분, XZR 동작, little-endian 바이트 순서 세 가지에 집중한다.
 
 ### 3단계: exercises.md 손으로 풀기
 
